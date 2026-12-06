@@ -42,7 +42,7 @@ export default async function FicheFormation({ params }: Props) {
           { label: fiche.titre, href: `/savoir-faire-et-territoires/entreprendre/${fiche.documentId}` },
         ]}
       />
-      <FichePratiquePage fiche={fiche} />
+      <FichePratiquePage fiche={fiche} type='ficheFormation' />
     </>
   )
 }

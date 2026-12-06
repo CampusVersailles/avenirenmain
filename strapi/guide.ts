@@ -22,6 +22,7 @@ export const getFicheFormations = async () => {
       return response.data.data.map((fiche) => ({
         ...fiche,
         image: fiche.image ? { url: getMediaUrl(fiche.image) } : undefined,
+        type: fiche.type === "Initier" ? "Impulser" : fiche.type,
       }))
     }),
 

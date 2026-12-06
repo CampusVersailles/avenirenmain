@@ -41,7 +41,7 @@ export default async function FichePratique({ params }: Props) {
           { label: fiche.titre, href: `/fiches-pratiques/${fiche.documentId}` },
         ]}
       />
-      <FichePratiquePage fiche={fiche} />
+      <FichePratiquePage fiche={fiche} type='fichePratique' />
     </>
   )
 }

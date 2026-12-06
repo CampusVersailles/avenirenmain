@@ -12,7 +12,12 @@ const GuideBanner = ({ guide }: { guide: RessourcePageStrapi }) => {
         <StrapiRichText content={guide.description} className={styles.description} />
       </div>
       <Image className={styles.image} src='/images/cameo.jpg' alt='' width={1140} height={519} />
-      <LinkAsButton href='/Savoir-faire_et_Territoires.pdf' priority='tertiary' className={styles.downloadButton}>
+      <LinkAsButton
+        href='/Savoir-faire_et_Territoires.pdf'
+        priority='tertiary'
+        className={styles.downloadButton}
+        target='_blank'
+        rel='noopener noreferrer'>
         Télécharger
       </LinkAsButton>
     </>

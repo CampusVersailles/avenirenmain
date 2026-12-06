@@ -42,7 +42,7 @@ export default async function CasPratique({ params }: Props) {
           { label: fiche.titre, href: `/savoir-faire-et-territoires/etudes-de-cas/${fiche.documentId}` },
         ]}
       />
-      <FichePratiquePage fiche={fiche} noDownload />
+      <FichePratiquePage fiche={fiche} noDownload type='casPratique' />
     </>
   )
 }

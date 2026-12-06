@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { FichePratiqueDetailStrapi } from "@/strapi/ressources"
 import styles from "./FichePratiquePdfExport.module.css"
 
-const FichePratiquePdfExport = ({ fiche }: { fiche: FichePratiqueDetailStrapi }) => {
+const FichePratiquePdfExport = ({ fiche, type }: { fiche: FichePratiqueDetailStrapi; type: string }) => {
   const [isExportingPdf, setIsExportingPdf] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const mountedRef = useRef(true)
@@ -91,7 +91,11 @@ const FichePratiquePdfExport = ({ fiche }: { fiche: FichePratiqueDetailStrapi })
 
       const filename = `${safeTitle || "fiche-pratique"}.pdf`
 
-      const printUrl = `${window.location.origin}/fiches-pratiques/${fiche.documentId}/print`
+      const printUrl =
+        type === "ficheFormation"
+          ? `${window.location.origin}/savoir-faire-et-territoires/entreprendre/${fiche.documentId}/print`
+          : `${window.location.origin}/fiches-pratiques/${fiche.documentId}/print`
+
       const iframe = document.createElement("iframe")
       iframe.src = printUrl
       iframe.style.position = "fixed"

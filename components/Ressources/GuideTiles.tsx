@@ -25,7 +25,7 @@ const GuideTiles = () => {
             <div className={classNames(styles.icon, styles.yellow)}>
               <img src='/images/guide.svg' alt='' width={40} height={40} />
             </div>
-            <h3 className={styles.smallTitle}>Fiches pratiques pour entreprendre</h3>
+            <h3 className={styles.smallTitle}>Fiches pratiques</h3>
           </div>
           <ArrowRightIcon />
         </Tile>
