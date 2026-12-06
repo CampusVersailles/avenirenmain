@@ -118,6 +118,7 @@ const FICHE_DETAIL_POPULATE_QUERY =
 const transformFichePratiqueDetail = (fiche: FichePratiqueDetailStrapi): FichePratiqueDetailStrapi => ({
   ...fiche,
   image: fiche.image ? { url: getMediaUrl(fiche.image) } : undefined,
+  type: fiche.type === "Initier" ? "Impulser" : fiche.type,
   parties: (fiche.parties || []).map((partie) => ({
     ...partie,
     sousParties: (partie.sousParties || []).map((sousPartie) => ({

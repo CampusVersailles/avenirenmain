@@ -17,7 +17,12 @@ const CasPratiques = ({ cas, meta }: { cas: FichePratiqueStrapi[]; meta: MetaFic
       <Block>
         <div className={styles.guide}>
           <h2>Le guide</h2>
-          <LinkAsButton href='/Savoir-faire_et_Territoires.pdf' className={styles.guideLink} priority='secondary'>
+          <LinkAsButton
+            href='/Savoir-faire_et_Territoires.pdf'
+            className={styles.guideLink}
+            priority='secondary'
+            target='_blank'
+            rel='noopener noreferrer'>
             Télécharger le guide
           </LinkAsButton>
         </div>

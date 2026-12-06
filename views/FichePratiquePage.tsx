@@ -2,10 +2,18 @@ import Block from "@/components/Block/Block"
 import FichePratiqueDetail from "@/components/Ressources/FichePratiqueDetail"
 import { FichePratiqueDetailStrapi } from "@/strapi/ressources"
 
-const FichePratiquePage = ({ fiche, noDownload }: { fiche: FichePratiqueDetailStrapi; noDownload?: boolean }) => {
+const FichePratiquePage = ({
+  fiche,
+  noDownload,
+  type,
+}: {
+  fiche: FichePratiqueDetailStrapi
+  noDownload?: boolean
+  type: string
+}) => {
   return (
     <Block>
-      <FichePratiqueDetail fiche={fiche} noDownload={noDownload} />
+      <FichePratiqueDetail fiche={fiche} noDownload={noDownload} type={type} />
     </Block>
   )
 }

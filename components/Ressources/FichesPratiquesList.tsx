@@ -15,6 +15,8 @@ import LinkIcon from "../Icons/LinkIcon"
 import styles from "./FichesPratiquesList.module.css"
 import { usePathname } from "next/navigation"
 
+const order = ["impulser", "structurer", "pérenniser", "rayonner"]
+
 const FichesPratiquesList = ({ fiches, placeholder }: { fiches: FichePratiqueStrapi[]; placeholder: string }) => {
   const pathname = usePathname()
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
@@ -22,7 +24,20 @@ const FichesPratiquesList = ({ fiches, placeholder }: { fiches: FichePratiqueStr
 
   const availableTypes = useMemo(() => {
     return [...new Set(fiches.map((fiche) => fiche.type?.trim()).filter((type): type is string => !!type))].sort(
-      (a, b) => a.localeCompare(b, "fr"),
+      (a, b) => {
+        const indexA = order.indexOf(a.toLowerCase())
+        const indexB = order.indexOf(b.toLowerCase())
+        if (indexA === -1 && indexB === -1) {
+          return a.localeCompare(b)
+        }
+        if (indexA === -1) {
+          return 1
+        }
+        if (indexB === -1) {
+          return -1
+        }
+        return indexA - indexB
+      },
     )
   }, [fiches])
 

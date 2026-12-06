@@ -21,7 +21,15 @@ type StepInfo = {
   sousPartie: FichePratiqueSousPartieStrapi
 }
 
-const FichePratiqueDetail = ({ fiche, noDownload }: { fiche: FichePratiqueDetailStrapi; noDownload?: boolean }) => {
+const FichePratiqueDetail = ({
+  fiche,
+  noDownload,
+  type,
+}: {
+  fiche: FichePratiqueDetailStrapi
+  noDownload?: boolean
+  type: string
+}) => {
   const searchParams = useSearchParams()
   const router = useRouter()
   const [minimized, setMinimized] = useState(true)
@@ -87,7 +95,7 @@ const FichePratiqueDetail = ({ fiche, noDownload }: { fiche: FichePratiqueDetail
     <>
       <div className={styles.topBar}>
         <div className={styles.introBadge}>{fiche.type && <p className={styles.badge}>{fiche.type}</p>}</div>
-        {!noDownload && <FichePratiquePdfExport fiche={fiche} />}
+        {!noDownload && <FichePratiquePdfExport fiche={fiche} type={type} />}
       </div>
       <div className={classNames(styles.layout, { [styles.layoutMinimized]: minimized })}>
         <article className={styles.content}>

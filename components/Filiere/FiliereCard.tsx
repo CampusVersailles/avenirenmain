@@ -16,7 +16,7 @@ const FiliereCard = ({ filiere, secondary, link }: { filiere: Filiere; secondary
       {filiere.photo && <Image src={filiere.photo.url} alt='' height={400} width={250} className={styles.image} />}
       <div className={styles.overlay}></div>
       {secondary && badge}
-      <div className={styles.content}>
+      <div className={secondary ? styles.bigContent : styles.content}>
         {!secondary && badge}
         <p className={styles.title}>{filiere.titre}</p>
         {secondary && filiere.description && <p className={styles.description}>{filiere.description}</p>}
